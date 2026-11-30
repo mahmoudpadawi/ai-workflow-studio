@@ -9,7 +9,7 @@ import Flash from "@/components/Flash";
 export const dynamic = "force-dynamic";
 
 export default async function Agents({ searchParams }: { searchParams: Promise<{ err?: string; ok?: string }> }) {
-  const { err, ok } = await searchParams; const agents = listAgents(); const tasks = listTasks();
+  const { err, ok } = await searchParams; const agents = listAgents().filter((a) => !a.hidden); const tasks = listTasks();
   const label = { busy: "مشغول", available: "متاح", awaiting_user: "بانتظار المستخدم" } as const;
   return (
     <>
@@ -45,11 +45,10 @@ export default async function Agents({ searchParams }: { searchParams: Promise<{
                 <summary className="cursor-pointer text-sm font-semibold text-brand">تعديل الوكيل</summary>
                 <div className="mt-3 space-y-3">
                   <AgentForm a={a} />
-                  {a.id !== "instinct" && (
-                    <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
-                      <form action={toggleAgentAction}><input type="hidden" name="id" value={a.id} /><input type="hidden" name="enabled" value={a.enabled ? "0" : "1"} /><button className="btn-ghost">{a.enabled ? "تعطيل" : "تفعيل"}</button></form>
-                      <form action={deleteAgentAction}><input type="hidden" name="id" value={a.id} /><button className="btn-danger">حذف</button></form>
-                    </div>)}
+                  <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
+                    {a.id !== "instinct" && <form action={toggleAgentAction}><input type="hidden" name="id" value={a.id} /><input type="hidden" name="enabled" value={a.enabled ? "0" : "1"} /><button className="btn-ghost">{a.enabled ? "تعطيل" : "تفعيل"}</button></form>}
+                    <form action={deleteAgentAction}><input type="hidden" name="id" value={a.id} /><button className="btn-danger">حذف</button></form>
+                  </div>
                 </div>
               </details>
             </section>); })}

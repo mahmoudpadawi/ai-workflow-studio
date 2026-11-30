@@ -33,6 +33,7 @@ export function db(): DB {
   if (!pcols.includes("auto_failover")) d.exec("ALTER TABLE projects ADD COLUMN auto_failover INTEGER NOT NULL DEFAULT 0");
   const tcols = d.prepare("PRAGMA table_info(tasks)").all().map((c: any) => c.name);
   if (!tcols.includes("handoffs")) d.exec("ALTER TABLE tasks ADD COLUMN handoffs INTEGER NOT NULL DEFAULT 0");
+  if (!cols.includes("hidden")) d.exec("ALTER TABLE agents ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0");
   if (!cols.includes("usage_pct")) d.exec("ALTER TABLE agents ADD COLUMN usage_pct REAL");
   if (!pcols.includes("failover_threshold")) d.exec("ALTER TABLE projects ADD COLUMN failover_threshold INTEGER NOT NULL DEFAULT 90");
   g.__awsDb = d;

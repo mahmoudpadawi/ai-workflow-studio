@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import ThemeToggle from "@/components/ThemeToggle";
 import Notifications from "@/components/Notifications";
+import AutoRefresh from "@/components/AutoRefresh";
 
 export const metadata: Metadata = { title: "AI Workflow Studio", description: "إدارة مشاريع متعددة الوكلاء AI" };
 const nav = [["/", "الرئيسية"], ["/projects", "المشاريع"], ["/projects/new", "مشروع جديد"], ["/agents", "الوكلاء"]];
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ThemeToggle />
           </div>
         </header>
+        <AutoRefresh />
         <main className="mx-auto max-w-7xl space-y-6 px-4 py-6">{children}</main>
       </body>
     </html>

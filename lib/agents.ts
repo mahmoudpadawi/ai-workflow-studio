@@ -57,5 +57,5 @@ export const AGENT_SEED = [
 
 export type AgentRow = {
   id: string; name: string; role: string; strengths: string[]; weaknesses: string[]; suitable: string[];
-  url: string; session_status: string; quality: number; speed: number; skills: Record<string, number>; enabled: number; is_default: number; limit_hit: number; usage_pct: number | null;
+  url: string; session_status: string; quality: number; speed: number; skills: Record<string, number>; enabled: number; is_default: number; limit_hit: number; hidden?: number; usage_pct: number | null;
 };

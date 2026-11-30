@@ -311,7 +311,10 @@ export function setAgentEnabled(id: string, enabled: boolean): { ok: boolean; er
   log(`${enabled ? "فُعّل" : "عُطّل"} الوكيل ${id}.`, { agentId: id }); return { ok: true };
 }
 export function deleteAgent(id: string): { ok: boolean; error?: string } {
-  if (id === "instinct") return { ok: false, error: "Instinct هو مدير المشروع ولا يمكن حذفه." };
+  if (id === "instinct") {
+    // Instinct مرتبط بمهام قديمة: نخفيه ونعطّله بدل الحذف الفعلي للحفاظ على السجل.
+    db().prepare("UPDATE agents SET enabled=0, hidden=1 WHERE id=?").run(id); log("أُزيل الوكيل Instinct من قائمة الوكلاء (مخفي ومعطّل، السجل محفوظ)."); return { ok: true };
+  }
   const used = db().prepare("SELECT COUNT(*) c FROM tasks WHERE agent_id=?").get(id).c as number;
   if (used) return { ok: false, error: `الوكيل معيّن على ${used} مهام (حتى المكتملة). عطّله بدل حذفه للحفاظ على السجل.` };
   db().prepare("DELETE FROM agents WHERE id=?").run(id); log(`حُذف الوكيل ${id}.`); return { ok: true };
